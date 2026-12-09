@@ -468,7 +468,10 @@ renderMonthOptions();
 renderDashboard();
 
 async function loadPdfFont(doc, fileName, fontName, style) {
-    const response = await fetch(`fonts/${fileName}`);
+    const response = await fetch(
+        new URL(`fonts/${fileName}`, document.baseURI)
+    );
+    // const response = await fetch(`fonts/${fileName}`);
 
     if (!response.ok) {
         throw new Error(`Failed to load font: ${fileName}`);
