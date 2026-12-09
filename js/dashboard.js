@@ -579,14 +579,14 @@ async function downloadMonthlyReport() {
     // PDF HEADER
     // ==========================================
 
-    doc.setFont("helvetica", "bold");
+    doc.setFont("Manrope", "bold");
     doc.setFontSize(20);
     doc.text("PocketPetal", 14, 20);
 
     doc.setFontSize(14);
     doc.text("Monthly Expense Report", 14, 30);
 
-    doc.setFont("helvetica", "normal");
+    doc.setFont("DMSans", "normal");
     doc.setFontSize(11);
     doc.text(monthName, 14, 38);
 
@@ -594,11 +594,11 @@ async function downloadMonthlyReport() {
     // SUMMARY
     // ==========================================
 
-    doc.setFont("helvetica", "bold");
+    doc.setFont("Manrope", "bold");
     doc.setFontSize(12);
     doc.text("Monthly Summary", 14, 52);
 
-    doc.setFont("helvetica", "normal");
+    doc.setFont("DMSans", "normal");
     doc.setFontSize(10);
 
     doc.text(
@@ -617,11 +617,11 @@ async function downloadMonthlyReport() {
     // CATEGORY BREAKDOWN
     // ==========================================
 
-    doc.setFont("helvetica", "bold");
+    doc.setFont("Manrope", "bold");
     doc.setFontSize(12);
     doc.text("Expense Breakdown", 14, 82);
 
-    doc.setFont("helvetica", "normal");
+    doc.setFont("DMSans", "normal");
     doc.setFontSize(10);
 
     let categoryY = 91;
@@ -651,7 +651,7 @@ async function downloadMonthlyReport() {
 
     const tableStartY = categoryY + 10;
 
-    doc.setFont("helvetica", "bold");
+    doc.setFont("Manrope", "bold");
     doc.setFontSize(12);
     doc.text("Transaction Details", 14, tableStartY);
 
@@ -680,12 +680,19 @@ async function downloadMonthlyReport() {
             body: tableRows,
             theme: "grid",
             styles: {
-                font: "helvetica",
+                font: "DMSans",
                 fontSize: 8,
-                cellPadding: 3
+                cellPadding: 3,
+                textColor: "#35372F"
             },
             headStyles: {
-                fontStyle: "bold"
+                font: "Manrope",
+                fontStyle: "bold",
+                fillColor: "#E8D58A",
+                textColor: "#35372F"
+            },
+            alternateRowStyles: {
+                fillColor: "#FAF8F0"
             },
             columnStyles: {
                 0: { cellWidth: 30 },
