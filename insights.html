@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insights | PocketPetal</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/insights.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">❀</div>
+            <div>
+                <h1>PocketPetal</h1>
+                <p>Personal Expense Tracker</p>
+            </div>
+        </div>
+
+        <p class="nav-label">MENU</p>
+
+        <nav class="navigation">
+            <a href="index.html" class="nav-item">
+                <span class="nav-icon">⌂</span>
+                <span>Home</span>
+            </a>
+
+            <a href="transactions.html" class="nav-item">
+                <span class="nav-icon">↔</span>
+                <span>Transactions</span>
+            </a>
+
+            <a href="insights.html" class="nav-item active">
+                <span class="nav-icon">◷</span>
+                <span>Insights</span>
+            </a>
+        </nav>
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Page Header -->
+        <header class="topbar">
+            <div class="page-heading">
+                <p class="greeting">UNDERSTAND YOUR SPENDING</p>
+                <h2>Insights</h2>
+                <p class="subtitle">
+                    A closer look at your spending habits and patterns.
+                </p>
+            </div>
+
+            <select class="insights-period" id="insightsPeriod">
+                <option value="6-months" selected>6 Months</option>
+                <option value="3-months">3 Months</option>
+            </select>
+        </header>
+
+        <!-- Summary Cards -->
+        <section class="insights-summary">
+
+            <div class="insight-card total-insight-card">
+                <div class="insight-card-top">
+                    <p>Total Expenses</p>
+                    <span class="insight-icon total-insight-icon">↗</span>
+                </div>
+
+                <h3 id="insightsTotalExpenses"></h3>
+
+                <div class="insight-card-bottom">
+                    <span class="insight-trend decrease-trend" id="insightsExpenseTrend"></span>
+                    <p>vs. previous month</p>
+                </div>
+            </div>
+
+
+            <div class="insight-card">
+                <div class="insight-card-top">
+                    <p>Average Daily Expense</p>
+                    <span class="insight-icon average-insight-icon">◷</span>
+                </div>
+
+                <h3 id="insightsDailyAverage"></h3>
+
+                <p class="insight-card-description" id="insightsAverageDescription"></p>
+            </div>
+
+
+            <div class="insight-card">
+                <div class="insight-card-top">
+                    <p>Top Spending Category</p>
+                    <span class="insight-icon category-insight-icon">▤</span>
+                </div>
+
+                <h3 class="category-highlight" id="insightsTopCategory"></h3>
+
+                <p class="insight-card-description" id="insightsTopCategoryDescription"></p>
+            </div>
+
+        </section>
+
+
+        <!-- Spending Trend -->
+        <section class="spending-trend-panel">
+
+            <div class="insights-section-heading">
+                <div>
+                    <h3>Spending Trend</h3>
+                    <p>Track how your expenses change over time.</p>
+                </div>
+
+                <span class="trend-period-label" id="insightsTrendPeriodLabel"></span>
+            </div>
+
+
+            <div class="trend-chart">
+
+                <div class="chart-y-axis" id="insightsChartYAxis">
+                    <!-- <span>Rp 4M</span>
+                    <span>Rp 3M</span>
+                    <span>Rp 2M</span>
+                    <span>Rp 1M</span>
+                    <span>Rp 0</span> -->
+                </div>
+
+
+                <div class="chart-main">
+
+                    <div class="chart-grid-lines">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+
+                    <div class="chart-bars" id="insightsChartBars"></div>
+                </div>
+            </div>
+
+            <div class="chart-legend">
+                <span class="legend-dot"></span>
+                <p>Monthly Expenses</p>
+            </div>
+
+        </section>
+
+
+        <!-- Lower Insights Grid -->
+        <section class="insights-bottom-grid">
+
+            <!-- Expense Breakdown -->
+            <div class="insights-panel">
+
+                <div class="insights-section-heading">
+                    <div>
+                        <h3>Expense Breakdown</h3>
+                        <p>Where your money goes this month.</p>
+                    </div>
+                </div>
+
+
+                <div class="expense-breakdown-list" id="insightsExpenseBreakdown"></div>
+
+            </div>
+
+
+            <!-- Spending Summary -->
+            <div class="insights-panel spending-summary-panel">
+
+                <div class="insights-section-heading">
+                    <div>
+                        <h3>Monthly Comparison</h3>
+                        <p id="insightsComparisonDescription"></p>
+                    </div>
+                </div>
+
+                <div class="comparison-content" id="insightsComparisonContent"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2026 PocketPetal. Made for mindful spending.</p>
+            <p>Little by little, it adds up.</p>
+        </footer>
+
+    </main>
+
+    <script src="js/insights.js"></script>
+
+</body>
+
+</html>

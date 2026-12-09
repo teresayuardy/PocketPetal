@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transactions | PocketPetal</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/transactions.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Add Transaction Modal -->
+    <div class="transaction-modal-overlay" id="transactionModal">
+        <div class="transaction-modal">
+
+            <!-- Modal Header -->
+            <div class="transaction-modal-header">
+                <div>
+                    <p class="modal-eyebrow">A LITTLE NOTE</p>
+                    <h3>Add Transaction</h3>
+                    <p class="modal-subtitle">
+                        Record a little expense from your day.
+                    </p>
+                </div>
+
+                <button type="button" class="modal-close-btn" id="closeTransactionModal" aria-label="Close form">
+                    ×
+                </button>
+            </div>
+
+            <!-- Transaction Form -->
+            <form id="transactionForm">
+
+                <div class="transaction-form-group">
+                    <label for="transactionName">Transaction Name</label>
+                    <input type="text" id="transactionName" name="transactionName" placeholder="e.g. Lunch at campus"
+                        required>
+                </div>
+
+                <div class="transaction-form-row">
+
+                    <div class="transaction-form-group">
+                        <label for="transactionCategory">Category</label>
+                        <select id="transactionCategory" name="transactionCategory" required>
+                            <option value="" disabled selected>
+                                Select category
+                            </option>
+                            <option value="Food & Beverage">Food & Beverage</option>
+                            <option value="Snack">Snack</option>
+                            <option value="Transportation">Transportation</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Others">Others</option>
+                        </select>
+                    </div>
+
+                    <div class="transaction-form-group">
+                        <label for="transactionDate">Date</label>
+                        <input type="date" id="transactionDate" name="transactionDate" value="2026-11-16" required>
+                    </div>
+
+                </div>
+
+                <div class="transaction-form-group">
+                    <label for="transactionAmount">Amount (Rp)</label>
+                    <input type="number" id="transactionAmount" name="transactionAmount" placeholder="e.g. 25000"
+                        min="1" step="1" required>
+                </div>
+
+                <div class="transaction-form-group">
+                    <label for="transactionDescription">
+                        Description
+                        <span class="optional-label">Optional</span>
+                    </label>
+                    <textarea id="transactionDescription" name="transactionDescription" rows="3"
+                        placeholder="Add a little detail about this expense..."></textarea>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="transaction-form-actions">
+                    <button type="button" class="cancel-transaction-btn" id="cancelTransactionBtn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="save-transaction-btn">
+                        Save Transaction
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">❀</div>
+            <div>
+                <h1>PocketPetal</h1>
+                <p>Personal Expense Tracker</p>
+            </div>
+        </div>
+
+        <p class="nav-label">MENU</p>
+
+        <nav class="navigation">
+            <a href="index.html" class="nav-item">
+                <span class="nav-icon">⌂</span>
+                <span>Home</span>
+            </a>
+
+            <a href="transactions.html" class="nav-item active">
+                <span class="nav-icon">↔</span>
+                <span>Transactions</span>
+            </a>
+
+            <a href="insights.html" class="nav-item">
+                <span class="nav-icon">◷</span>
+                <span>Insights</span>
+            </a>
+        </nav>
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Page Header -->
+        <header class="topbar">
+            <div class="page-heading">
+                <p class="greeting">YOUR FINANCIAL ACTIVITY</p>
+                <h2>Transactions</h2>
+                <p class="subtitle">
+                    Keep track of every little expense.
+                </p>
+            </div>
+
+            <button type="button" class="add-transaction-btn" id="addTransactionBtn">
+                <span>＋</span>
+                Add Transaction
+            </button>
+        </header>
+
+
+        <!-- Summary Cards -->
+        <section class="transaction-summary">
+
+            <div class="transaction-summary-card">
+                <div class="transaction-summary-top">
+                    <p>Total Expenses</p>
+                    <span class="summary-icon yellow-summary-icon">↗</span>
+                </div>
+
+                <!-- <h3>Rp 3.450.000</h3> -->
+                <h3 id="totalExpenses">Rp 0</h3>
+                <p class="summary-description">Total spending this month</p>
+            </div>
+
+            <div class="transaction-summary-card">
+                <div class="transaction-summary-top">
+                    <p>Total Transactions</p>
+                    <span class="summary-icon olive-summary-icon">▤</span>
+                </div>
+
+                <!-- <h3>24</h3> -->
+                <h3 id="totalTransactions">0</h3>
+                <p class="summary-description">Recorded this month</p>
+            </div>
+
+            <div class="transaction-summary-card">
+                <div class="transaction-summary-top">
+                    <p>Average Transaction</p>
+                    <span class="summary-icon beige-summary-icon">◷</span>
+                </div>
+
+                <!-- <h3>Rp 143.750</h3> -->
+                <h3 id="averageTransaction">Rp 0</h3>
+                <p class="summary-description">Average amount per transaction</p>
+            </div>
+
+        </section>
+
+
+        <!-- Transaction List -->
+        <section class="transaction-list-section">
+
+            <div class="transaction-list-header">
+                <div>
+                    <h3>All Transactions</h3>
+                    <p>View and manage your recorded expenses.</p>
+                </div>
+
+                <select class="transaction-month" id="monthFilter">
+                    <!-- <option value="2026-11" selected>November 2026</option>
+                    <option value="2026-10">October 2026</option>
+                    <option value="2026-09">September 2026</option> -->
+                </select>
+            </div>
+
+
+            <!-- Search and Filter -->
+            <div class="transaction-toolbar">
+
+                <div class="transaction-search">
+                    <span>⌕</span>
+                    <input type="text" id="transactionSearch" placeholder="Search transactions...">
+                </div>
+
+                <select class="transaction-filter" id="categoryFilter">
+                    <option value="">All Categories</option>
+                    <option>Food & Drinks</option>
+                    <option>Transportation</option>
+                    <option>Shopping</option>
+                    <option>Bills & Utilities</option>
+                    <option>Entertainment</option>
+                    <option>Others</option>
+                </select>
+
+                <select class="transaction-filter" id="dateFilter">
+                    <option value="">All Dates</option>
+                    <option>Today</option>
+                    <option>This Week</option>
+                    <option>This Month</option>
+                </select>
+
+            </div>
+
+
+            <!-- Table -->
+            <div class="transaction-table-wrapper">
+
+                <table class="all-transactions-table">
+
+                    <thead>
+                        <tr>
+                            <th>TRANSACTION</th>
+                            <th>CATEGORY</th>
+                            <th>DATE</th>
+                            <th>AMOUNT</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transactionTableBody">
+
+                        <tr>
+                            <td>
+                                <div class="table-transaction-info">
+                                    <div class="table-transaction-icon food-table-icon">☕</div>
+                                    <div>
+                                        <h4>Morning Coffee</h4>
+                                        <p>Starbucks</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="category-pill food-pill">Food & Drinks</span></td>
+                            <td>Nov 13, 2026</td>
+                            <td class="table-amount">Rp 45.000</td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="edit-action" aria-label="Edit transaction">✎</button>
+                                    <button class="delete-action" aria-label="Delete transaction">×</button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="table-transaction-info">
+                                    <div class="table-transaction-icon transport-table-icon">🚕</div>
+                                    <div>
+                                        <h4>Ride to Campus</h4>
+                                        <p>Grab</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="category-pill transport-pill">Transportation</span></td>
+                            <td>Nov 12, 2026</td>
+                            <td class="table-amount">Rp 28.000</td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="edit-action" aria-label="Edit transaction">✎</button>
+                                    <button class="delete-action" aria-label="Delete transaction">×</button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="table-transaction-info">
+                                    <div class="table-transaction-icon shopping-table-icon">🛍</div>
+                                    <div>
+                                        <h4>New Tote Bag</h4>
+                                        <p>Online Store</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="category-pill shopping-pill">Shopping</span></td>
+                            <td>Nov 11, 2026</td>
+                            <td class="table-amount">Rp 125.000</td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="edit-action" aria-label="Edit transaction">✎</button>
+                                    <button class="delete-action" aria-label="Delete transaction">×</button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="table-transaction-info">
+                                    <div class="table-transaction-icon food-table-icon">🍜</div>
+                                    <div>
+                                        <h4>Lunch</h4>
+                                        <p>Food Court</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="category-pill food-pill">Food & Drinks</span></td>
+                            <td>Nov 10, 2026</td>
+                            <td class="table-amount">Rp 35.000</td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="edit-action" aria-label="Edit transaction">✎</button>
+                                    <button class="delete-action" aria-label="Delete transaction">×</button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="table-transaction-info">
+                                    <div class="table-transaction-icon bills-table-icon">📱</div>
+                                    <div>
+                                        <h4>Mobile Data</h4>
+                                        <p>Internet Package</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="category-pill bills-pill">Bills & Utilities</span></td>
+                            <td>Nov 09, 2026</td>
+                            <td class="table-amount">Rp 75.000</td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="edit-action" aria-label="Edit transaction">✎</button>
+                                    <button class="delete-action" aria-label="Delete transaction">×</button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="table-transaction-info">
+                                    <div class="table-transaction-icon entertainment-table-icon">🎬</div>
+                                    <div>
+                                        <h4>Movie Ticket</h4>
+                                        <p>Cinema</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="category-pill entertainment-pill">Entertainment</span></td>
+                            <td>Nov 08, 2026</td>
+                            <td class="table-amount">Rp 50.000</td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="edit-action" aria-label="Edit transaction">✎</button>
+                                    <button class="delete-action" aria-label="Delete transaction">×</button>
+                                </div>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Table Footer -->
+            <div class="transaction-table-footer">
+                <p id="transactionCount">
+                    Showing 0 of 0 transactions
+                </p>
+
+                <div class="pagination" id="paginationControls"></div>
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made for mindful spending. Little by little, it adds up.</p>
+            <span>PocketPetal © 2026</span>
+        </footer>
+
+    </main>
+
+    <script src="js/transactions.js"></script>
+</body>
+
+</html>

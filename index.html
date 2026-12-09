@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PocketPetal | Expense Tracker</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">❀</div>
+            <div>
+                <h1>PocketPetal</h1>
+                <p>Your little money space</p>
+            </div>
+        </div>
+
+        <nav class="navigation">
+            <p class="nav-label">MENU</p>
+
+            <a href="index.html" class="nav-item active">
+                <span class="nav-icon">⌂</span>
+                <span>Home</span>
+            </a>
+
+            <a href="transactions.html" class="nav-item">
+                <span class="nav-icon">↔</span>
+                <span>Transactions</span>
+            </a>
+
+            <a href="insights.html" class="nav-item">
+                <span class="nav-icon">▥</span>
+                <span>Insights</span>
+            </a>
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="topbar">
+            <div class="page-heading">
+                <p class="greeting">HELLO ✿</p>
+                <h2>Your little money space.</h2>
+                <p class="subtitle">
+                    Here's where your money went this month.
+                </p>
+            </div>
+
+        </header>
+
+        <!-- Monthly Overview -->
+        <section class="overview-section">
+
+            <div class="section-heading">
+                <div>
+                    <h3>Monthly Overview</h3>
+                    <p>A little look at your spending.</p>
+                </div>
+
+                <select class="month-selector" id="dashboardMonth">
+                    <!-- <option value="2026-11" selected>November 2026</option>
+                    <option value="2026-10">October 2026</option>
+                    <option value="2026-09">September 2026</option> -->
+                </select>
+            </div>
+
+            <div class="overview-cards">
+
+                <div class="summary-card total-card">
+                    <div class="card-top">
+                        <p>Total Expenses</p>
+                        <div class="card-icon yellow-icon">↘</div>
+                    </div>
+
+                    <h2 id="dashboardTotalExpenses">Rp 0</h2>
+
+                    <p class="card-description">
+                        Total personal expenses this month
+                    </p>
+                </div>
+
+                <div class="summary-card transaction-card">
+                    <div class="card-top">
+                        <p>Total Transactions</p>
+                        <div class="card-icon olive-icon">≡</div>
+                    </div>
+
+                    <h2 id="dashboardTotalTransactions">0</h2>
+
+                    <p class="card-description">
+                        Expenses recorded this month
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Expense Breakdown -->
+        <section class="content-grid">
+
+            <div class="panel breakdown-panel">
+
+                <div class="section-heading">
+                    <div>
+                        <h3>Expense Breakdown</h3>
+                        <p>Where your money goes.</p>
+                    </div>
+
+                    <span class="panel-badge" id="dashboardBreakdownLabel">This month</span>
+                </div>
+
+                <div class="breakdown-content">
+
+                    <div class="donut-chart">
+                        <div class="donut-center">
+                            <span>Total Expenses</span>
+                            <h3 id="dashboardDonutTotal">Rp 0</h3>
+                        </div>
+                    </div>
+
+                    <div class="category-list" id="dashboardCategoryList"></div>
+
+                </div>
+
+            </div>
+
+            <!-- Monthly Report -->
+            <div class="panel report-panel">
+
+                <div class="report-decoration">✿</div>
+
+                <div class="report-content">
+                    <span class="report-label">MONTHLY REPORT</span>
+
+                    <h3 id="dashboardReportTitle"></h3>
+
+                    <p>
+                        Keep a little record of where your money
+                        went this month.
+                    </p>
+
+                    <button class="report-button" id="downloadReportBtn">
+                        Download Report
+                        <span>↗</span>
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Recent Transactions -->
+        <section class="panel transactions-panel">
+
+            <div class="section-heading">
+                <div>
+                    <h3>Recent Transactions</h3>
+                    <p>Your latest recorded expenses.</p>
+                </div>
+
+                <a href="transactions.html" class="view-all">
+                    View All <span>→</span>
+                </a>
+            </div>
+
+            <div class="transaction-table">
+
+                <div class="table-header">
+                    <span>TRANSACTION</span>
+                    <span>CATEGORY</span>
+                    <span>DATE</span>
+                    <span>AMOUNT</span>
+                </div>
+
+                <div id="recentTransactionsList"></div>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with care, one little expense at a time. ✿</p>
+            <span>PocketPetal © 2026</span>
+        </footer>
+
+    </main>
+
+
+    <!-- PDF Library -->
+    <script src="https://unpkg.com/jspdf@4.2.1/dist/jspdf.umd.min.js"></script>
+    <script src="https://unpkg.com/jspdf-autotable@5.0.7/dist/jspdf.plugin.autotable.min.js"></script>
+
+    <!-- Dashboard Script -->
+    <script src="js/dashboard.js"></script>
+
+
+</body>
+
+</html>
